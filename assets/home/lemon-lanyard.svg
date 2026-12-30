@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1620" viewBox="0 0 200 270">
+  <defs>
+    <linearGradient id="light" x1="0" x2=".6" y1="0" y2="1">
+      <stop stop-color="#ffed9c"/><stop offset=".25" stop-color="#f5c750"/><stop offset=".55" stop-color="#ffe981"/><stop offset="1" stop-color="#e9ae39"/>
+    </linearGradient>
+    <path id="loop" d="M61 248 C41 211 26 178 36 143 C44 112 78 80 82 48 C87 6 129 7 160 29 C188 49 169 82 137 102 C102 124 61 143 53 180 C47 204 55 230 61 248"/>
+    <g id="rope" fill="none" stroke-linecap="round">
+      <use href="#loop" stroke="#ac7729" stroke-width="16"/>
+      <use href="#loop" stroke="url(#light)" stroke-width="15.3"/>
+      <use href="#loop" stroke="#fff3a7" stroke-width="11"/>
+      <use href="#loop" stroke="#e9b342" stroke-width="14.5" stroke-dasharray=".6 6" stroke-linecap="butt"/>
+      <use href="#loop" stroke="#ffe677" stroke-width="7" stroke-dasharray=".9 5.7"/>
+      <use href="#loop" stroke="#fff7ba" stroke-width="4.4" stroke-dasharray="1.7 4.9" stroke-dashoffset="2"/>
+      <use href="#loop" stroke="#635d54" stroke-width="16" stroke-linecap="butt" stroke-dasharray="8 86" stroke-dashoffset="-46"/>
+      <use href="#loop" stroke="#c3bfb7" stroke-width="14" stroke-linecap="butt" stroke-dasharray="8 86" stroke-dashoffset="-46"/>
+      <use href="#loop" stroke="#f9f6ee" stroke-width="7" stroke-linecap="butt" stroke-dasharray="8 86" stroke-dashoffset="-46"/>
+    </g>
+    <pattern id="braid" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(23)">
+      <path d="M0 0L2.5 2.5 5 0M0 5L2.5 2.5 5 5" fill="none" stroke="#93652a" stroke-width=".5" opacity=".55"/>
+    </pattern>
+  </defs>
+  <use href="#rope"/>
+  <use href="#loop" fill="none" stroke="url(#braid)" stroke-width="15"/>
+</svg>

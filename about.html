@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小金哼的档案袋</title>
+<meta name="description" content="小金哼：原创插画师 / 女性主义博主 / 游戏角色原画师。个人简介、履历、展览与获奖。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Mono&family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all';this.onload=null">
+<!-- 中文标题：得意黑（cn-font-split 分片，只下载用到的字） -->
+<link rel="stylesheet" media="print" onload="this.media='all';this.onload=null" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/dyh@3.0.0/dist/SmileySans-Oblique/result.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ---- A 个人标签与个人简介 ---- */
+.me{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:36px;align-items:center;padding:36px clamp(18px,4vw,48px) 30px}
+.ava{position:relative;width:180px;height:180px;border-radius:50%;padding:8px;background:#fff;box-shadow:0 10px 20px -12px rgba(0,0,0,.5);transform:rotate(-4deg)}
+.ava img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.ava::after{content:"";position:absolute;left:-14px;top:12px;width:70px;height:20px;background:rgba(240,138,60,.7);transform:rotate(-35deg)}
+.me h2{margin:0;font:400 clamp(22px,2.36vw,32px)/1.3 var(--fun)}
+.me h2 span,.me h2 i{display:inline-block;white-space:nowrap}
+.me h2 i{font-style:normal;color:var(--fd)}
+.me .who{font:12px var(--mono);color:var(--gray);margin-top:8px;letter-spacing:.06em}
+.me .intro{margin:16px 0 0;max-width:640px;font-size:14px;line-height:1.95;color:#3a3631}
+.me .belief{margin:14px 0 0;font:24px/1.3 var(--hand);color:#5a554c}
+.stamps{display:grid;grid-template-columns:repeat(2,112px);gap:10px 14px}
+.stp{width:112px;height:112px;border-radius:50%;border:2.5px solid var(--c);color:var(--c);display:grid;place-content:center;text-align:center;transform:rotate(var(--r));box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 7.5px var(--c);background:#fff}
+.stp b{display:block;font:700 25px/1 var(--doc)}.stp span{font:10.5px/1.3 var(--sans);margin-top:5px;display:block;max-width:80px}
+.profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:8px clamp(18px,4vw,48px) 38px}
+.profile{display:block;min-width:0;padding:7px;background:white;color:var(--ink);text-decoration:none;box-shadow:0 4px 12px #4229181a,0 1px 2px #42291822;transition:transform .25s}
+.profile:hover,.profile:focus-visible{transform:translateY(-4px)}
+.profile-shot{display:block;width:100%;height:auto;aspect-ratio:470/260;object-fit:contain;background:var(--mat,#fff)}
+.profile-label{border-top:1px solid #eee8de}
+.profile-label,.profile-stats{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px 6px}
+.profile-label{font:18px var(--fun);color:var(--brand)}
+.profile-label span{font:12px var(--sans)}
+.profile-stats{justify-content:flex-start;gap:18px;padding:5px 12px 10px;font:12px var(--sans);color:#655e57;flex-wrap:wrap}
+.profile-stats b{font:600 17px var(--doc);color:var(--ink);margin-right:4px}
+@media(min-width:821px) and (max-width:1100px){.me{grid-template-columns:145px minmax(0,1fr);gap:20px}.ava{width:140px;height:140px}.stamps{grid-column:1/-1;grid-template-columns:repeat(4,112px);justify-content:center}}
+@media(max-width:960px){.profiles{gap:12px}.profile-stats{gap:8px}}
+@media(max-width:820px){.profiles{grid-template-columns:1fr;gap:18px}.profile{width:min(100%,440px);justify-self:center}}
+/* ---- B 履历：三栏干净排版 ---- */
+.cv{display:grid;grid-template-columns:1.2fr 1.18fr .92fr;gap:clamp(18px,3vw,44px)}
+.cv h3{margin:0 0 14px;font:400 20px var(--fun);border-bottom:1.5px solid var(--ink);padding-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+.cv h3 span{font:300 13px var(--doc);letter-spacing:.02em;color:var(--gray)}
+.item{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;padding:10px 0;border-bottom:1px dashed #d8d0c2}
+#shows .item{grid-template-columns:67px minmax(0,1fr) 42px;align-items:center;gap:10px;padding:8px 0}
+#shows .item b{font-size:13px;line-height:1.55}
+.show-photo{width:42px;height:42px;background:#fff;padding:2px;border:1px solid #e2d7c7;cursor:zoom-in;box-shadow:0 2px 4px #4b301522}
+.show-photo:hover,.show-photo:focus-visible{transform:scale(1.1)}
+.show-photo img{width:100%;height:100%;object-fit:cover}
+@media(max-width:1060px){.mbody .cv{grid-template-columns:1fr}}
+@media(max-width:480px){#shows .item{grid-template-columns:61px minmax(0,1fr) 38px;gap:6px}.show-photo{width:38px;height:38px}}
+.item .yr{font:11px var(--mono);color:var(--gray);padding-top:3px}
+.item b{font-weight:500}.item .rl{display:block;font-size:12px;color:#5a554c}
+.item ul{margin:4px 0 0;padding-left:16px;font-size:12.5px;color:#4a453e}
+.cvfoot{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.cv .more{display:inline-block;margin-top:12px;font-size:12px;color:var(--fd);text-decoration:none;border-bottom:1px solid currentColor}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);background:#fff;border-radius:20px;padding:6px 16px;text-decoration:none;font-size:13px}
+@media (max-width:820px){
+  .me{grid-template-columns:1fr;gap:18px;justify-items:start}.ava{width:130px;height:130px}
+  .cv{grid-template-columns:1fr}
+}
+.cv-line{font-size:14px;line-height:1.8;letter-spacing:.035em;color:#58453d;flex:1 1 480px;text-wrap:balance} @media(max-width:780px){#cv .mhead{row-gap:6px}.cv-line{flex-basis:100%;font-size:13px}}#awards .item b span{white-space:nowrap}#awards .item{grid-template-columns:1fr auto;align-items:center}#awards .show-photo{width:84px;height:84px}#awards img{object-fit:contain;background:white!important}
+</style>
+<script>
+// Retry a failed local image once, using a smaller fallback when available.
+document.addEventListener('error',event=>{
+  const im=event.target;
+  if(!(im instanceof HTMLImageElement)||!im.src)return;
+  const url=new URL(im.currentSrc||im.src);
+  if(url.origin!==location.origin||url.searchParams.has('retry'))return;
+  setTimeout(()=>{
+    if(!im.isConnected||im.naturalWidth||(im.currentSrc||im.src)!==url.href)return;
+    const fallback=new URL(im.dataset.fallback||url.href,location.href);
+    fallback.searchParams.set('retry','1');
+    im.removeAttribute('srcset');
+    im.src=fallback.href;
+  },800);
+},true);
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">小金哼<em> · 个人档案袋</em></a>
+  <nav class="nav"><a href="art.html"><b>艺术<span class="lx">与叙事</span></b><small>Art</small></a><a href="work.html"><b>商业<span class="lx">与实验</span></b><small>Work</small></a><a class="on" href="about.html"><b>关于我</b><small>About</small></a><a href="contact.html"><b><span class="lx">合作</span>联系</b><small>Contact</small></a></nav>
+</header>
+
+<main class="file">
+  <a class="back" href="index.html">← 放回文件袋</a>
+  <div class="fhead"><h1>关于我</h1><span class="en">About</span></div>
+  <nav class="ftabs" aria-label="本页目录">
+    <a href="#intro" style="--tc:#f6d9a8">个人简介</a>
+    <a href="#cv" style="--tc:#f3c9bd">履历与展览</a>
+  </nav>
+
+  <section class="mod" id="intro">
+    <div class="me lined">
+      <div class="ava"><img id="ava" alt="小金哼的头像"></div>
+      <div>
+        <div class="mhead" style="padding:0"><span class="en">about me</span></div>
+        <h2><i>原创插画师</i> / <span>女性主义博主</span> <span>/ 游戏角色原画师</span></h2>
+        
+        <p class="intro">小金哼，常驻深圳的原创插画师、游戏角色原画师。她擅长把复杂的女性处境凝练成一个动作、一道目光。她笔下的女性既有挣脱束缚的力量，也有彼此托举的温柔。近两年她的作品开始在全国各地展出，而她也在继续，画她想说的画。</p>
+        <div class="chips" style="margin-top:10px"><span>女性力量</span><span>叙事性</span><span>故事感</span><span>治愈</span><span>温暖</span></div>
+        <p class="belief">“画我想说的画。”</p>
+        
+      </div>
+      <div class="stamps">
+        <div class="stp" style="--c:#ff2442;--r:-8deg"><div><b>108.9万</b><span>小红书单篇浏览</span></div></div>
+        <div class="stp" style="--c:#2F4A3A;--r:5deg"><div><b>104.5万</b><span>B站总播放</span></div></div>
+        <div class="stp" style="--c:#262421;--r:-4deg"><div><b>71.8万</b><span>抖音单条播放</span></div></div>
+        <div class="stp" style="--c:#E8644A;--r:6deg"><div><b>200万+</b><span>《当下》播放量</span></div></div>
+      </div>
+    </div>
+    <nav class="profiles" aria-label="小金哼的社交平台">
+      <a class="profile" style="--brand:#bc2943" href="https://www.xiaohongshu.com/user/profile/5b52fc0ce8ac2b5aa0d2a2b6" target="_blank" rel="noopener">
+        <img class="profile-shot" loading="lazy" decoding="async" src="assets/img/about/xhs-header.png" width="470" height="260" alt="小金哼的小红书个人主页">
+        <div class="profile-label">小红书<span>个人主页 ↗</span></div>
+        <div class="profile-stats"><span><b>3.3万</b>粉丝</span><span><b>55.3万</b>获赞与收藏</span></div>
+      </a>
+      <a class="profile" style="--brand:#146995" href="https://space.bilibili.com/524265734" target="_blank" rel="noopener">
+        <img class="profile-shot" loading="lazy" decoding="async" src="assets/img/about/bili-header.png" width="441" height="130" alt="小金哼的 B 站主页，画点想说的画">
+        <div class="profile-label">B 站<span>个人主页 ↗</span></div>
+        <div class="profile-stats"><span><b>9,290</b>粉丝</span><span><b>21.3万</b>获赞</span></div>
+      </a>
+      <a class="profile" style="--brand:#29232e;--mat:#171922" href="https://www.douyin.com/user/MS4wLjABAAAA_auSojcHlDjoDJk8_UnkDeoiKMr9-IIUfwYcWvVLaTs?from_tab_name=main" target="_blank" rel="noopener">
+        <img class="profile-shot" loading="lazy" decoding="async" src="assets/img/about/douyin-header.png" width="650" height="159" alt="小金哼的抖音个人主页">
+        <div class="profile-label">抖音<span>个人主页 ↗</span></div>
+        <div class="profile-stats"><span><b>6,064</b>粉丝</span><span><b>24.5万</b>获赞</span></div>
+      </a>
+    </nav>
+  </section>
+
+  <section class="mod" id="cv">
+    <div class="mhead"><h2>履历与展览</h2><span class="cv-line">从游戏原画到获奖角色设计，再到展墙上的女性群像，小金哼始终用画笔讲故事。</span></div>
+    <div class="mbody">
+      <div class="cv">
+        <div><h3>参展经历<span>exhibitions</span></h3><div id="shows"></div><a class="more" href="art.html#events">展览现场、摊位与可借原作 → Art D</a></div>
+        <div><h3>工作经历<span>work</span></h3><div id="jobs"></div></div>
+        <div><h3>获奖记录<span>awards</span></h3><div id="awards"></div><h3 style="margin-top:26px">教育<span>education</span></h3>
+          <div class="item"><span class="yr">—</span><div><b>广东工业大学</b><span class="rl">视觉传达设计</span></div></div></div>
+      </div>
+      <div class="cvfoot"><a class="btn" href="contact.html" style="background:var(--fd);color:#fff;border-color:var(--fd)">合作联系 →</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot"><a href="index.html">← 放回文件袋</a><span>回到：<a href="art.html">Art &amp; Objects</a> · <a href="work.html">Commercial Work</a> · <a href="contact.html">Contact</a></span></footer>
+
+<script src="assets/img/manifest.js?v=web2"></script>
+<script src="assets/img/exhibitions.js?v=photos2"></script>
+<script>Object.assign(window.IMG,{"awards/prize1":{"w":1344,"h":1124,"sizes":[240,1344],"color":"#eee9dd"},"awards/prize2":{"w":1260,"h":1860,"sizes":[240,1082],"color":"#eee9dd"},"awards/prize3":{"w":1144,"h":1932,"sizes":[240,946],"color":"#eee9dd"}})</script>
+<script src="assets/site.js?v=mobile1"></script>
+<script>
+/* ===================== 内容数据（改文字只改这里） ===================== */
+const E=Site.esc;
+document.getElementById('ava').src=Site.src('about/xhs-avatar',480);
+const JOBS=[
+  ["2025.12 — 2026.12","Point One","角色原画师 · 组长",["设计 Q 版赛季皮肤，协同建模与特效团队完成游戏内呈现。","主导「Oh Deer鹿」首月孵化，负责定位、角色设计与初期运营，首月增粉 2,000+。"]],
+  ["2022.12 — 2025.03","深圳市拇指游玩科技有限公司","角色原画师",["设计角色、怪物与武器，绘制立绘及宣传插画。","设计动作与特效，绘制动画关键帧。"]],
+  ["2020.07 — 2022.12","深圳浅草科技有限公司","游戏原画师 · 组长",["为《和平精英》绘制概念稿与成稿，参与《英雄联盟》《咒术回战》联动。","负责团队分工、进度与美术质量。"]],
+  ["2019.07 — 2020.06","好未来教育科技集团","插画师 · 实习",["负责儿童教育产品的美术风格、场景插画与交互设计，用剪贴动画呈现复杂知识点。"]],
+  ["2018.07 — 2018.11","深圳人生无限文化传媒有限公司","插画师 · 实习",["主导「史上最贱喵」首篇原创 IP 漫画，参与创作的两篇漫画共获 33 万余次阅读。"]]
+];
+const SHOWS=[
+  ["2026.12","深圳","山月市集第三期","awards/shenzhen-2612"],
+  ["2026.11","深圳","深圳书展 · 玩点儿抽象插画艺术节","awards/shenzhen-2611"],
+  ["2026.08","广州","GAF 插画艺术节","merch/gaf-booth","展位海报"],
+  ["2026.05","杭州","CP33 漫展","awards/hangzhou-cp"],
+  ["2026.05","上海","GAF 插画艺术节","awards/shanghai-gaf"],
+  ["2026.01","北京","GAF 插画艺术节","awards/beijing-2601"],
+  ["2025.12","深圳","深圳书展 · 有点儿艺思插画手账节","awards/shenzhen-bookfair"],
+  ["2025.10","上海","CPSP 漫展","awards/cp-sp","参展海报"],
+  ["2025.08","上海","GAF 插画艺术节","awards/shanghai-2508"],
+  ["2025.03","杭州","CP32 漫展","awards/hangzhou-2503"],
+  ["2025.03","广州","「她·视野」当代女性艺术家邀请展","awards/expo-guangzhou"],
+  ["2025.03–04","杭州","「破茧·绽放」青年艺术家联展","awards/expo-hangzhou"],
+  ["2025.01–05","深圳","100 位非凡艺术家联展","awards/expo-shenzhen"]
+];
+const AWARDS=[["GGAC原创角色设计大赛","三等奖 · ¥15,000 · 《妖灵志异》"],["GGAC「立潮头·革国风」角色设计大赛","创意奖 TOP 3 · ¥5,000"],["梦幻西游手游「三界奇缘」皮肤设计大赛","最佳美术创意奖 · ¥2,000"]];
+const row=(y,b,r,ul)=>`<div class="item"><span class="yr">${E(y)}</span><div><b>${E(b)}</b>${r?`<span class="rl">${E(r)}</span>`:''}${ul&&ul.length?`<ul>${ul.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:''}</div></div>`;
+document.getElementById('jobs').innerHTML=JOBS.map(j=>row(...j)).join('');
+document.getElementById('shows').innerHTML=SHOWS.map(([date,city,title,key,kind])=>{
+  const caption=city+'｜'+title;
+  const label=kind?caption+' · '+kind:caption;
+  return `<div class="item"><span class="yr">${E(date)}</span><b>${E(caption)}</b>
+    <button type="button" class="show-photo" data-zoom="${key}" data-group="shows" data-cap="${E(label)}" aria-label="放大查看${E(label)}">${Site.img(key,'48px','',E(label))}</button></div>`;
+}).join('');
+document.getElementById('awards').innerHTML=AWARDS.map(([title,info],i)=>{const key='awards/prize'+(i+1);return `<div class="item"><div><b>${title.replace(/(角色设计大赛|皮肤设计大赛)$/, "<wbr><span>$1</span>")}</b><span class="rl">${info}</span></div><button class="show-photo" data-zoom="${key}" data-group="prizes" data-cap="${title} · ${info}" aria-label="放大查看${title}">${Site.img(key,"88px","",title)}</button></div>`}).join('');
+</script>
+<script src="assets/bgm.js?v=mobile1" defer></script>
+</body>
+</html>

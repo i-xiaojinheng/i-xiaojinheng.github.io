@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小金哼的档案袋</title>
+<meta name="description" content="小金哼的主视觉插画、角色与服装设计、IP 孵化与联动及音乐推广作品。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Mono&family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all';this.onload=null">
+<!-- 中文标题：得意黑（cn-font-split 分片，只下载用到的字） -->
+<link rel="stylesheet" media="print" onload="this.media='all';this.onload=null" href="https://cdn.jsdelivr.net/npm/@chinese-fonts/dyh@3.0.0/dist/SmileySans-Oblique/result.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ---- A 商业约稿：约稿单 + 作品墙 ---- */
+.order{display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;align-items:start}
+.order .receipt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0}
+.order .receipt dt{color:var(--gray)}.order .receipt dd{margin:0;font-family:var(--sans)}
+.masonry{display:grid;gap:22px}.mrow{display:flex;gap:20px;align-items:flex-start}
+.mrow .mi{margin:0;min-width:0}.mi img{width:100%}
+.mi{break-inside:avoid;margin:0 0 18px;background:#fff;padding:7px 7px 10px;box-shadow:0 12px 22px -16px rgba(0,0,0,.55);cursor:zoom-in;transform:rotate(var(--r));transition:transform .3s}
+.mi:hover{transform:rotate(0) translateY(-3px)}
+.mi b{display:block;font:400 14px/1.3 var(--fun);margin-top:7px}.mi span{display:block;font-size:11px;color:var(--gray)}
+/* ---- C 数据小票高亮 ---- */
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:4px 0 26px}
+.kpi .k1{position:relative;background:#fff;padding:16px 16px 14px;border-top:4px solid var(--fd);box-shadow:0 10px 18px -14px rgba(0,0,0,.4)}
+.kpi .k1 b{display:block;font:700 34px/1 var(--doc)}.kpi .k1 span{display:block;font-size:12px;color:#5a554c;margin-top:6px}
+.kpi .k1.lead{grid-column:span 2;background:var(--ink);color:#fff;border-top-color:var(--yellow)}
+.kpi .k1.lead b{font:400 22px/1.4 var(--fun);color:#fff}.kpi .k1.lead span{color:#d9d2c6}
+/* ---- C 起号档案：一页一步 ---- */
+.case{display:grid;gap:40px;margin:6px 0 34px}
+.crow{display:grid;grid-template-columns:290px minmax(0,1fr);gap:30px;align-items:start}
+.ct .n{display:inline-block;font:700 12px var(--doc);letter-spacing:.08em;background:var(--ink);color:#fff;padding:2px 9px;border-radius:9px}
+.ct h3{margin:8px 0 6px;font:400 21px/1.3 var(--fun)}.ct p{margin:0 0 7px;font-size:13px;line-height:1.85;color:#45403a}
+.ct .tl{font:11px var(--mono);color:var(--gray)}
+.pics{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.pic{width:var(--w,210px);max-width:100%;background:#fff;padding:6px 6px 9px;box-shadow:0 12px 22px -16px rgba(0,0,0,.55);transform:rotate(var(--r,0deg));cursor:zoom-in;transition:transform .3s}
+.pic:hover{transform:rotate(0) translateY(-3px)}.pic img{width:100%;display:block}
+.pic span{display:block;font:400 13px/1.3 var(--fun);margin-top:6px}
+.memo{width:220px;background:var(--yellow);padding:14px 16px 16px;font-size:12.5px;line-height:1.75;box-shadow:0 12px 20px -14px rgba(0,0,0,.45);transform:rotate(1.5deg);position:relative}
+.memo::before{content:"";position:absolute;left:50%;top:-9px;width:70px;height:18px;margin-left:-35px;background:rgba(255,255,255,.55);transform:rotate(-3deg)}
+.memo b{display:block;font:400 17px/1.35 var(--fun);margin-bottom:4px}
+@media (max-width:820px){.crow{grid-template-columns:1fr;gap:14px}.pic{--w:46%!important}.memo{width:auto}}
+@media (max-width:820px){.order{grid-template-columns:1fr}.kpi .k1.lead{grid-column:auto}.mrow{flex-direction:column}.mrow .mi{flex:none!important;width:100%}.stats{grid-template-columns:1fr 1fr 1fr}}
+
+.brief{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:38px 0 20px;border-top:1px dashed #c9b9a7;padding-top:22px}
+.brief h3,.track h3{font:400 22px var(--fun);margin:0}
+.brief a,.track a,.study .process-note{display:inline-block;background:var(--fd,#e8644a);color:white;text-decoration:none;padding:8px 16px;border-radius:24px;font-size:14px;border:1px solid var(--ink);box-shadow:2px 2px var(--ink)}
+.brief a:hover,.track a:hover,.study .process-note:hover{transform:translateY(-2px)}
+.samples,.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.samples button,.track button{display:block;width:100%;padding:7px;border:0;background:white;box-shadow:0 4px 10px #45260920;cursor:zoom-in}
+.samples img{display:block;width:100%;height:auto}
+.samples figure{margin:0;align-self:center}
+.samples figcaption{font:400 16px var(--fun);margin:9px 0;text-align:center}
+.tracks{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px;margin:auto;gap:36px}
+.track{padding:11px;background:white;box-shadow:0 4px 12px #45260920;align-self:start}
+.track button{padding:0;box-shadow:none}.track img{width:100%;height:auto;display:block}
+.track div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:16px 6px 6px;gap:10px}
+.scope{border-left:3px solid #e8644a;background:#fff7e9;padding:14px 18px;line-height:1.8;font-size:14px}
+#ipFolder{margin-top:28px}
+@media(max-width:760px){.samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tracks{grid-template-columns:1fr}.track h3{font-size:18px}.track a,.study .process-note{font-size:12px;padding:7px 11px}}
+@media(max-width:540px){.ftabs{padding-inline:9px;gap:3px}.ftabs a{padding:8px 3px;flex:1 0 auto;text-align:center;font-size:clamp(12px,3.55vw,15px)}.ftabs small{display:none}.fv-rail{gap:5px}.fv-rail .fv-pol{flex:0 0 calc((100% - 24px)/5);padding:4px}} .metrics{font-size:13px;color:#634434;margin:7px 6px 10px;line-height:1.8}
+#ipFolder .kpi{display:block}#ipFolder .k1.lead{max-width:470px}
+#ipFolder .pic img,#ipCase .pic img{height:auto}
+@media(max-width:820px){#ipFolder .pic{--w:100%!important}.ftabs a{font-size:clamp(11px,3.35vw,14px)}.metrics{font-size:12px}}
+
+#collab .kpi{display:block;max-width:470px}
+#collab .case{margin-top:15px}
+#collab .crow{display:block}
+#collab .ct{margin-bottom:14px}
+#collab .ct .n,#collab .ct h3{display:none}
+#collab .pics{display:grid;grid-template-columns:2.15fr 2.15fr 1fr;gap:16px}
+#collab .pic,#ipCase .crow:first-child .pic{width:100%;min-width:0}
+#collab .pic img{height:auto}
+#ipCase .crow:first-child .pics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:10px}
+#ipCase .crow:first-child .pic span{font-size:12px}
+@media(max-width:1160px){#ipCase .crow:first-child{grid-template-columns:1fr;gap:12px}}
+@media(max-width:760px){
+#collab .pics{grid-template-columns:1fr 1fr;gap:12px}
+#collab .pic:last-child{width:48%;grid-column:1/-1;justify-self:center}
+#ipCase .crow:first-child .pics{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 6px}
+#ipCase .crow:first-child .pic{grid-column:span 2;padding:4px}
+#ipCase .crow:first-child .pic:nth-child(-n+2){grid-column:span 3}
+#ipCase .crow:first-child .pic span{font-size:11px}
+}
+html:has(#commission:target){scroll-behavior:auto}
+.pic .likes{margin-top:2px;color:var(--gray);font:12px var(--doc)}
+#samples{display:block}
+.study{display:grid;grid-template-columns:minmax(0,34%) 7% minmax(0,59%);align-items:center;padding:32px 3%;border-top:1px dashed #bfad98}
+.study .source{padding:20px;background:#fff7da;box-shadow:1px 3px 7px #492a181c;line-height:1.85;font-size:14px}
+.study:nth-child(even) .source{background:#e1edf0}
+.study small{font:12px var(--mono);color:#68594c}
+.study h4{font:400 28px var(--fun);margin:6px 0 12px}
+.study p{margin:6px 0 0}
+.study strong{font-weight:500}
+.refs{display:flex;align-items:center;gap:10px;margin:14px 0 18px}
+.refs button{width:auto;max-width:65%;padding:4px}
+.refs img{height:clamp(100px,12vw,165px);width:auto;max-width:100%;object-fit:contain}
+.study figure{justify-self:center;width:100%}
+.study:nth-child(-n+2) figure{max-width:415px}
+.sketch-arrow{text-align:center;font-size:clamp(22px,3vw,42px);color:#b2462e}
+@media(max-width:760px){
+.study{grid-template-columns:1fr;padding:22px 0}
+.study .source{padding:16px}
+.study h4{font-size:23px}
+.sketch-arrow{transform:rotate(90deg);line-height:40px;justify-self:center}
+}
+.brief.game-cases{margin-top:0;padding-top:0;border:0}
+.study:last-child figure{max-width:470px}
+.study:last-child .source{background:#e1ede7}
+.design-sheet{margin-top:14px;font:13px var(--pen)}
+.design-sheet button{max-width:215px;padding:4px;margin-bottom:6px}
+@media(max-width:540px){.ftabs a{padding-inline:2px;font-size:clamp(11px,3.15vw,14px)}}
+.study .process-note{margin-top:10px}.study{scroll-margin-top:100px}
+#collab .pics.qiye{display:block;margin-top:20px;max-width:calc((100% - 32px)*4.3/5.3 + 16px)}
+#collab .qiye .pic:last-child{width:100%;transform:none}
+@media(max-width:820px){#collab .pics.qiye{max-width:100%}}
+</style>
+<script>
+// Retry a failed local image once, using a smaller fallback when available.
+document.addEventListener('error',event=>{
+  const im=event.target;
+  if(!(im instanceof HTMLImageElement)||!im.src)return;
+  const url=new URL(im.currentSrc||im.src);
+  if(url.origin!==location.origin||url.searchParams.has('retry'))return;
+  setTimeout(()=>{
+    if(!im.isConnected||im.naturalWidth||(im.currentSrc||im.src)!==url.href)return;
+    const fallback=new URL(im.dataset.fallback||url.href,location.href);
+    fallback.searchParams.set('retry','1');
+    im.removeAttribute('srcset');
+    im.src=fallback.href;
+  },800);
+},true);
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">小金哼<em> · 个人档案袋</em></a>
+  <nav class="nav"><a href="art.html"><b>艺术<span class="lx">与叙事</span></b><small>Art</small></a><a class="on" href="work.html"><b>商业<span class="lx">与实验</span></b><small>Work</small></a><a href="about.html"><b>关于我</b><small>About</small></a><a href="contact.html"><b><span class="lx">合作</span>联系</b><small>Contact</small></a></nav>
+</header>
+
+<main class="file">
+  <a class="back" href="index.html">← 放回文件袋</a>
+  <div class="fhead"><h1>商业与实验</h1><span class="en">Work</span><p style="line-height:1.8;color:white">从游戏角色、品牌联名到音乐推广，我喜欢尝试新媒介，也喜欢和需求方一起，找到让人记住它的细节。从屏幕上角色的一个表情，到拿在手里的周边质感，每一处都值得反复打磨。</p></div>
+  <nav class="ftabs" aria-label="本页目录"><a href="#commission" style="--tc:#f3c9bd"><small>A</small>主视觉插画</a>
+<a href="#characters" style="--tc:#f6d9a8"><small>B</small>角色&amp;插画设计</a>
+<a href="#ip" style="--tc:#cfe0ee"><small>C</small>IP 孵化&amp;联动</a>
+<a href="#music" style="--tc:#eadcf1"><small>D</small>音乐推广</a></nav>
+<section class="mod" id="commission"><div class="mhead"><span class="k">A</span><h2>主视觉插画</h2><span class="en">key visual illustration</span></div>
+<div class="mbody grid-paper"><div id="promoFolder"></div></div></section>
+<section class="mod" id="characters"><div class="mhead"><span class="k">B</span><h2>角色&amp;插画设计</h2><span class="en">character design &amp; illustration</span></div>
+<div class="mbody grid-paper"><div class="brief game-cases"><h3>游戏角色系列设计案例</h3></div><div id="rolesFolder"></div>
+<div class="brief"><h3>约稿案例</h3></div><div class="samples" id="samples"></div></div></section>
+<section class="mod" id="ip"><div class="mhead"><span class="k">C</span><h2>IP 孵化&amp;联动</h2><span class="en">IP development &amp; collaborations</span><span class="note">点图可放大 ↗</span></div>
+<div class="mbody"><div id="collab"></div><div class="kpi">
+        <div class="k1 lead"><b>Oh Deer鹿 · 起号孵化</b><span>项目定位 · 角色设计 · 内容策划</span></div>
+        <div class="k1"><b>1000+</b><span>首周粉丝</span></div>
+        <div class="k1"><b>+2000</b><span>首月涨粉</span></div>
+        <div class="k1"><b>1000+</b><span>多条视频跨平台点赞破千</span></div>
+      </div>
+      <p class="scope">我负责「Oh Deer鹿」从零起步的首月孵化，确定角色形象、视觉风格与首批内容方向。首月结束后我已离开项目，未参与后续创作、运营及商业决策。</p><div class="case" id="ipCase"></div>
+      <div id="ipFolder"></div></div></section>
+<section class="mod" id="music"><div class="mhead"><span class="k">D</span><h2>音乐推广</h2><span class="en">music promotion</span></div>
+<p class="mlead">与音乐公司合作，将推广曲目作为插画作品的背景音乐（BGM），在抖音发布。</p><div class="mbody grid-paper"><div class="tracks" id="tracks"></div></div></section>
+</main>
+
+<footer class="foot"><a href="art.html">← Art &amp; Objects</a><span>下一份档案：<a href="about.html">About · 关于我 →</a></span></footer>
+
+<script src="assets/img/manifest.js?v=web2"></script>
+<script src="assets/img/work/selection/images.js?v=web2"></script>
+<script src="assets/img/work/selection/projects.js?v=web2"></script>
+<script>Object.assign(window.IMG,{"work/selection/ref-bottle":{"w":223,"h":408,"sizes":[223],"color":"#fff","ext":"png"},"work/selection/ref-studio":{"w":960,"h":1280,"sizes":[960],"color":"#fff"},"work/selection/ref-probe":{"w":256,"h":294,"sizes":[256],"color":"#fff","ext":"png"}})</script><script src="assets/site.js?v=mobile1"></script>
+<script>
+/* ===================== 内容数据（改文字只改这里） ===================== */
+const E=Site.esc;
+// A 商业约稿（同人推广图 / 品牌约稿到手后补进来）
+// 两张一行，同一行等高
+
+const groups={
+  "promo": [
+    {
+      "s": "和平精英",
+      "t": "和平精英 · 主视觉插画",
+      "y": "2020 — 2022",
+      "tag": "主视觉 · 联动插画 · 活动推广",
+      "b": [
+        [
+          "work/selection/spread25",
+          "角色群像"
+        ],
+        [
+          "work/selection/spread26",
+          "PUBG MOBILE × 咒术回战"
+        ],
+        [
+          "work/selection/spread28",
+          "和平直播节 · 主视觉与延展"
+        ],
+        [
+          "work/selection/spread23",
+          "活动海报 · 构图草案与应用"
+        ],
+        [
+          "work/selection/poro-clean",
+          "PUBG MOBILE × 英雄联盟 · 魄罗动态设计"
+        ]
+      ]
+    },
+    {
+      "s": "BUD 的世界",
+      "t": "BUD · 活动主视觉",
+      "y": "2025 — 2026",
+      "tag": "主视觉插画 · 游戏活动",
+      "b": [
+        [
+          "work/bud/kv-sweets",
+          "甜品主题活动主视觉"
+        ],
+        [
+          "work/bud/kv-dream",
+          "梦核主题活动主视觉"
+        ]
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "s": "梦境食旅",
+      "t": "梦境食旅 · 角色设计",
+      "y": "2022 — 2025",
+      "tag": "角色原画 · 立绘",
+      "b": [
+        [
+          "work/dream/joker",
+          "JOKER 小丑"
+        ],
+        [
+          "work/dream/alice",
+          "爱丽丝"
+        ],
+        [
+          "work/dream/nezha",
+          "哪吒"
+        ],
+        [
+          "work/dream/yimulian",
+          "一目连"
+        ],
+        [
+          "work/dream/wutiao",
+          "五条老师"
+        ]
+      ]
+    },
+    {
+      "s": "BUD 的世界",
+      "t": "BUD · 角色与服饰",
+      "y": "2025 — 2026",
+      "tag": "角色原画 · 服装设计 · 配饰",
+      "b": [
+        [
+          "work/bud/s16-dark-queen",
+          "S16 暗夜女王"
+        ],
+        [
+          "work/bud/orchid-qipao",
+          "蝴蝶兰旗袍"
+        ],
+        [
+          "work/bud/s14-bow",
+          "S14 蝴蝶结背饰"
+        ]
+      ]
+    }
+  ]
+};
+for(const [id,data] of Object.entries(groups))Site.folder(document.getElementById(id+'Folder'),data);
+const CASE=[["01","定位与角色","首月",["小鹿一紧张就会打喷嚏。我把这个动作设计成变身的转场，让鹿角随故事改变造型，并用手绘笔触保留它毛茸茸的轮廓。","从蜡烛、蝴蝶到水钻，鹿角的造型随每一集的主题变化。"],[["ip/deer-base","基础形象",230],["ip/deer-emoji","表情 · 开心 / 哭 / 摸头",300],["work/selection/deer0","小鹿诞生 · 1,890 赞",220],["work/selection/deer1","鹿梦见蝶了 · 955 赞",220],["work/selection/deer2","水钻造型 · 525 赞",220]],null],["02","数据验证","第 1 个月",["首周发布两条笔记，吸引超过 1,000 名粉丝。首月累计吸引 2,000+ 名粉丝，起号成功。"],[["ip/stat-week1","首周 · 1019 粉",250],["ip/stat-month1","首月涨粉 2k",250]],null]];
+document.getElementById('ipCase').innerHTML=CASE.map(c=>`<div class="crow"><div class="ct"><span class="n">STEP ${c[0]}</span> <span class="tl">${E(c[2])}</span><h3>${E(c[1])}</h3>${c[3].map(p=>`<p>${E(p)}</p>`).join('')}</div>
+  <div class="pics">${c[4].map((m,j)=>`<div class="pic" style="--w:${m[2]}px;--r:${[-1.2,1,-.6,1.4,-1][j%5]}deg" data-zoom="${m[0]}" data-cap="${E(m[1])}" data-group="ipcase">${Site.img(m[0],'(max-width:820px) 46vw, 300px','',E(m[1]))}<span>${E(m[1]).replace(/ · ([\d,]+ 赞)$/, '<span class="likes"></span>')}</span></div>`).join('')}${c[5]?`<div class="memo"><b>${E(c[5][0])}</b>${c[5][1]}</div>`:''}</div></div>`).join('')
+  ;
+for(const key of ['bud-idol-screen','bud-qiye']){
+  window.IMG['concept/'+key]={w:2622,h:1206,sizes:[640,1200,1440],color:'#eee8ee'};
+}
+const linked=[["IP 联动","BUD × 音符布丁","游戏 Loading 图与品宣图、联名周边设计",[["concept/bud-idol-screen","联动主视觉",470],["concept/bud-idol-sketch","联动角色草图",470],["merch/badges-round","联名吧唧",300]]],["品牌 IP 形象设计","BUD · Uni","从五套形象方案到实机效果模拟",[["concept/bud-uni-options","五套形象方案",425],["concept/bud-uni-render","实机效果模拟",330]]]];
+const projectCards=linked.map(([name,title,desc,images],i)=>
+'<div class="kpi"><div class="k1 lead"><b>'+name+'</b><span>'+title+'</span></div></div><div class="case"><div class="crow"><div class="ct"><span class="n">BUD</span><h3>'+title+'</h3><p>'+desc+'</p></div><div class="pics">'+images.map(([key,cap,w])=>'<div class="pic" style="--w:'+w+'px" data-zoom="'+key+'" data-cap="'+cap+'" data-group="linked'+i+'">'+Site.img(key,'(max-width:820px) 90vw,480px','',cap)+'<span>'+cap+'</span></div>').join('')+'</div></div></div>');
+document.getElementById('collab').innerHTML=projectCards[0]+`
+  <div class="pics qiye"><div class="pic" data-zoom="concept/bud-qiye" data-cap="BUD × 齐野十目 联动主视觉图" data-group="linked0">
+    ${Site.img('concept/bud-qiye','(max-width:820px) 90vw, 960px','','BUD × 齐野十目 联动主视觉图')}
+    <span>BUD × 齐野十目 联动主视觉图</span>
+  </div></div>`;
+document.getElementById('ipFolder').innerHTML=projectCards[1];
+const photo=(key,title,group)=>'<button type="button" data-zoom="work/selection/'+key+'" data-cap="'+title+'" data-group="'+group+'" aria-label="放大查看'+title+'">'+Site.img('work/selection/'+key,'(max-width:760px) 95vw, 480px','',title)+'</button>';
+
+Object.assign(window.IMG,{"work/selection/izana":{"w":2847,"h":3986,"sizes":[480,960,1141],"color":"#e8e3d9"},"work/selection/bronze":{"w":1489,"h":780,"sizes":[480,960,1440],"color":"#e8e3d9"},"work/selection/tree":{"w":1000,"h":1333,"sizes":[480,960,1000],"color":"#e8e3d9"},"work/selection/board":{"w":3367,"h":1872,"sizes":[480,960,1440],"color":"#e8e3d9"}});
+const studies=[
+ ['apricot','蒂萨诺杏仁酒Disaronno','以意大利酒为原型','如果变成少女，是什么样子？','从杏仁酒的产地和年代，我联想到意大利文艺复兴时期的服饰。裙摆取了酒液的琥珀色，背景参考穆夏海报里的圆形花窗，让橙花和酒液环绕在她身旁，香气跃然纸上。',[['bottle','杏仁酒原型'],['studio','工作台上的杏仁酒']]],
+ ['voyager','旅行者一号','原型 · 旅行者一号探测器','她提着一箱地球的声音，去往星际。','我把旅行者一号携带的金唱片画在她脚下，让唱片的纹路变成行星轨道。她轻轻一挥指挥棒，音符和金色的鸟便从行李箱里飞向深空。',[['probe','旅行者一号探测器']]],
+ ['dream','梦境掌控者','文字设定','在夜晚控制梦境。','委托人笔下的每个原创角色都有自己的动物形象。我把它们藏进伞面和垂饰里，撑开伞，就能把伙伴们都带进梦里。',[]],
+ ['whale','蓝鲸','拟人服设 · 蓝鲸','高贵、邪恶的反叛者。','我用深蓝长披风拉出鲸尾的轮廓，让浅色衣摆像浪花一样翻起。再用挺括的肩线和冷亮的金属饰件，衬出他高傲的神情。',[]],
+ ['izana','伊邪那美','《阴阳师》· 新中式皮肤设计','从三星堆青铜蛇的弧线开始。','我让蛇身从裙摆盘绕到头顶，借青铜神树的枝杈撑起蝶形头饰。耳畔和腰间的流苏取自彝族银饰，用一抹亮银衬出青铜的沉静。',[['bronze','三星堆青铜蛇'],['tree','青铜神树']]]
+];
+const processNotes={"apricot":"https://www.xiaohongshu.com/discovery/item/669209de0000000025004df5?source=webshare&xhsshare=pc_web&xsec_token=ABq2tiWTNgVSqUm3evPoQL5ochkLGOqiNDSReNF8CIS_E=&xsec_source=pc_share","voyager":"https://www.xiaohongshu.com/discovery/item/6623db8b0000000001005ab2?source=webshare&xhsshare=pc_web&xsec_token=ABG3h9TNCexfEC75j371C1joWoprfKc4FzXNDRlGH84Ms=&xsec_source=pc_share"};
+document.getElementById('samples').innerHTML=studies.map(([k,t,origin,idea,desc,images],i)=>
+ '<article id="study-'+k+'" class="study"><div class="source"><small>0'+(i+1)+' ／ '+origin+'</small><h4>'+t+'</h4>'+
+ (images.length?'<div class="refs">'+images.map(([id,label])=>photo(k==='izana'?id:'ref-'+id,label,k+'-ref')).join('')+'</div>':'')+
+ '<strong>'+idea+'</strong><p>'+desc+'</p>'+(processNotes[k]?'<a class="process-note" href="'+E(processNotes[k])+'" target="_blank" rel="noopener noreferrer">小红书看作品绘画过程 ↗</a>':'')+(k==='izana'?'<div class="design-sheet">'+photo('board','伊邪那美 · 设计说明与局部','izana-ref')+'<span>设计说明与局部 ↗</span></div>':'')+'</div><span class="sketch-arrow" aria-hidden="true">⟶</span><figure>'+photo(k,t,'samples')+'<figcaption>'+t+' · '+(k==='izana'?'新中式皮肤设计':i<2?'角色设计':'服装设计')+'</figcaption></figure></article>').join('');
+
+document.getElementById('tracks').innerHTML=[['snow','飞雪 · 《再一次靠近》','7709451276131886521','1.9 万浏览 · 2,410 赞 · 42 评论 · 55 收藏'],['bus','飞雪 · 《不说破》','7711318404439471601','2.3 万浏览 · 4,690 赞 · 36 评论 · 91 收藏']].map(([k,t,id,stats])=>'<article class="track">'+photo(k,t,'music')+'<div><h3>'+t+'</h3><a href="https://www.douyin.com/user/MS4wLjABAAAA_auSojcHlDjoDJk8_UnkDeoiKMr9-IIUfwYcWvVLaTs?from_tab_name=main&amp;modal_id='+id+'" target="_blank" rel="noopener noreferrer">抖音看作品 ↗</a></div><p class="metrics">'+stats+'</p></article>').join('');
+</script>
+<script src="assets/bgm.js?v=mobile1" defer></script>
+</body></html>

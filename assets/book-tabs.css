@@ -1,0 +1,50 @@
+/* 书签固定在右页外缘，随封面一起平移。 */
+.book .marks {
+  position:absolute;
+  z-index:4;
+  left:calc(100% - 4px);
+  bottom:6%;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin:0;
+  filter:drop-shadow(1px 2px 1px #46270d33);
+}
+.book .mark {
+  flex:none;
+  width:46px;
+  height:clamp(28px, 5vh, 34px);
+  padding:0 6px 0 4px;
+  background:linear-gradient(90deg,#55331a44,transparent 10px),var(--c);
+  color:#332b21;
+  text-align:center;
+  font:600 12px var(--mono);
+  clip-path:polygon(0 0,100% 0,calc(100% - 6px) 50%,100% 100%,0 100%);
+  transform-origin:left;
+}
+.book .mark:hover,.book .mark.on,.book .mark:focus-visible {
+  transform:scaleX(1.09);
+  box-shadow:inset 0 -3px #633c274d;
+}
+.book .mark:focus-visible {outline:2px solid #32261e;outline-offset:-3px}
+
+.in-reader{overflow:hidden}
+.in-reader .focus{background:rgba(6,5,4,.96)}
+#bookStage.reading{position:fixed;inset:0;z-index:80;min-height:0;padding:0;background:rgba(6,5,4,.93);backdrop-filter:blur(5px);overflow:hidden}
+.reading .bkbar{bottom:8px}
+
+@media(max-width:759px){
+  .reading .marks{left:auto;right:0;bottom:calc(100% + 8px);flex-direction:row}
+  .reading .bkar{width:34px;height:34px}
+  .reading .bkbar{gap:5px;padding:4px 6px;font-size:10px}
+  .reading .bkbar .pt{display:none}
+}
+@media(max-height:480px){.reading .marks{display:none}}
+
+#bookStage.reading .book{transition:none}
+#bookStage.reading .bkar{top:50%;transform:translateY(-50%)}
+#bookStage.reading{--turn-inset:max(5px,calc(50% - var(--pw) - 88px))}
+#bookStage.reading .bkar{bottom:auto}
+#bookStage.reading .bkar.l{left:var(--turn-inset)}
+#bookStage.reading .bkar.r{right:var(--turn-inset)}
+@media(max-width:759px){#bookStage.reading{--turn-inset:max(2px,calc(50% - var(--pw) - 41px))}}
