@@ -1,0 +1,1 @@
+Object.assign(window.IMG,{"work/selection/deer0":{"w":294,"h":356,"sizes":[294],"color":"#fff"},"work/selection/deer1":{"w":294,"h":360,"sizes":[294],"color":"#fff"},"work/selection/deer2":{"w":299,"h":361,"sizes":[299],"color":"#fff"},"work/selection/poro-clean":{"w":2200,"h":1238,"sizes":[480,960,1440],"color":"#eee"}});
